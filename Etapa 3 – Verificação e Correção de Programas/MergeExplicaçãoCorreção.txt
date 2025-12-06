@@ -1,0 +1,22 @@
+RELATÓRIO DE ERROS E CORREÇÕES — FUNÇÃO MERGE
+
+1. Erro: Condição incorreta no loop principal.
+   Antes: while (tam1 + tam2 > 0)
+   Problema: A condição não verifica se os índices ultrapassam os limites dos vetores, podendo causar acesso fora da memória.
+   Correção: Substituído por while (pos1 < tam1 && pos2 < tam2).
+
+2. Erro: Acesso fora dos vetores quando um deles termina primeiro.
+   Problema: O código não tratava o caso em que um vetor acabava antes do outro.
+   Correção: Adicionados dois loops finais para copiar os elementos restantes de cada vetor.
+
+3. Erro: Comparação inadequada sem verificar limites.
+   Antes: if (V1[pos1] > V2[pos2])
+   Problema: Quando pos1 ou pos2 ultrapassavam o tamanho, acontecia leitura ilegal.
+   Correção: Comparação mantida, porém agora dentro de um loop seguro.
+
+4. Erro: Falta de cópia dos elementos restantes.
+   Problema: Apenas um vetor era percorrido durante o merge.
+   Correção: Implementada cópia completa dos resíduos.
+
+5. Melhoria: Uso de índices e incremento mais seguro.
+   Correção: Código reorganizado para maior legibilidade e segurança.

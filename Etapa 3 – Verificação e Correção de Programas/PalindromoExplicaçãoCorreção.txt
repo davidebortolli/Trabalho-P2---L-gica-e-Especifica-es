@@ -1,0 +1,22 @@
+RELATÓRIO DE ERROS E CORREÇÕES — FUNÇÃO PALÍNDROMO
+
+1. Erro: Declaração inválida de variáveis.
+   Antes: int origNum, int numInv, int dig;
+   Problema: Sintaxe incorreta em C++.
+   Correção: int origNum, numInv, dig;
+
+2. Erro: Variável numInv não inicializada.
+   Problema: numInv continha lixo de memória, causando resultados imprevisíveis.
+   Correção: numInv = 0.
+
+3. Erro: Nome da função com acento.
+   Antes: void palíndromo(int num)
+   Problema: Caracteres acentuados podem causar problemas de compilação.
+   Correção: void palindromo(int num)
+
+4. Erro: Falta do include necessário.
+   Problema: std::cout e std::endl eram usados sem incluir <iostream>.
+   Correção: Adicionado #include <iostream>.
+
+5. Melhoria: Lógica mantida, mas com estrutura mais clara e robusta.
+   Correção: Cálculo do número invertido reorganizado de forma segura.

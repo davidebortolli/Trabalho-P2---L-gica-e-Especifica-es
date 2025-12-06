@@ -1,0 +1,135 @@
+1. Erros de omissão (informações que simplesmente não foram fornecidas)
+
+1.1. A especificação não define claramente o que é um “cliente”.
+Não sabemos se um cliente possui nome, CPF, código interno, endereço ou outros atributos. Sem isso, não é possível determinar como armazená-lo ou identificá-lo no sistema.
+
+1.2. Não está definido o que significa “valor de compras”.
+Pode ser o total de todas as compras já feitas, o total apenas da semana, o valor da última compra ou algum outro critério. Cada interpretação gera um tipo diferente de implementação.
+
+1.3. A descrição não define qual é o período considerado como “semana”.
+Não sabemos se é de segunda a domingo, domingo a sábado, se segue calendário comercial da empresa ou se é uma semana móvel. Isso afeta diretamente o cálculo.
+
+1.4. A origem dos dados não é especificada.
+Não está indicado se os dados vêm de um banco de dados, de entrada manual, de um arquivo ou de outro sistema. Isso impede que o programador implemente a integração de forma correta.
+
+1.5. Falta definir como a lista deve ser entregue.
+Não sabemos se a lista deve ser impressa, exibida na tela, enviada por e-mail, exportada para PDF ou gravada em arquivo. Cada formato exige um procedimento diferente.
+
+1.6. Não é informado qual pode ser o tamanho da lista.
+A quantidade de clientes pode impactar diretamente a escolha do algoritmo de ordenação e a estrutura de armazenamento.
+
+1.7. Não está claro se clientes que não compraram nada entram na lista.
+Eles aparecem com valor zero ou são ignorados? Essa decisão altera o comportamento final.
+
+1.8. Não há instruções sobre como tratar valores negativos decorrentes de devoluções.
+O sistema deve permitir valores negativos, zerar esses valores ou desconsiderá-los? A falta dessa decisão pode gerar inconsistências.
+
+1.9. Não está definido o que fazer quando dois clientes têm o mesmo valor de compras.
+Não há critério de desempate, como ordem alfabética, data de cadastro ou qualquer outro.
+
+1.10. Não há regras sobre como tratar dados inválidos.
+Valores ausentes, valores não numéricos, registros duplicados ou clientes sem informações essenciais não têm tratamento especificado.
+
+
+
+2. Erros de ambiguidade (informações vagas ou que permitem múltiplas interpretações)
+
+2.1. A expressão “ordenada do maior para o menor valor” não define qual valor exatamente deve ser considerado.
+Embora a ordem seja clara, o critério não é.
+
+2.2. O termo “semanalmente” é vago.
+Não se sabe se o processo deve ser automático, agendado ou executado manualmente.
+
+2.3. “Valor de compras” é um termo que pode incluir ou não impostos, descontos, centavos ou arredondamentos.
+Isso muda o modo como o valor é calculado.
+
+2.4. “Clientes da loja” é um conceito não delimitado.
+Não se sabe se são apenas clientes ativos, cadastrados, que já compraram ao menos uma vez ou se inclui clientes inativos.
+
+2.5. A expressão “gerar lista” não diz se é para armazenar, exibir, exportar ou enviar.
+Esse tipo de ambiguidade impacta diretamente o desenvolvimento.
+
+
+
+3. Erros de inconsistência (situações que podem gerar comportamentos conflitantes)
+
+3.1. O sistema deve gerar a lista semanalmente, mas não define como tratar múltiplas execuções no mesmo dia.
+Isso pode causar resultados diferentes dependendo da interpretação.
+
+3.2. Há possível conflito entre considerar compra total, semanal ou apenas a última compra.
+Cada desenvolvedor pode interpretar de um jeito, gerando sistemas diferentes para o mesmo requisito.
+
+
+
+4. Requisitos funcionais incompletos
+
+4.1. A especificação não descreve as operações necessárias para que o sistema funcione.
+Não sabemos se é preciso cadastrar clientes, registrar compras, atualizar dados, filtrar por período, entre outras ações essenciais.
+
+4.2. Não foi definido se o sistema precisa manter histórico das listas geradas semanalmente.
+Isso impacta armazenamento e auditoria.
+
+4.3. Não foi dito quando os dados devem ser atualizados.
+Pode ser no momento da consulta, em tempo real ou antes da geração da lista.
+
+4.4. A ordenação não tem regras adicionais.
+Por exemplo, como lidar com valores iguais, se deve haver arredondamento ou limites de precisão.
+
+
+
+5. Requisitos não funcionais ausentes
+
+5.1. Não há requisitos de desempenho.
+Sem isso, não se sabe qual tempo máximo de execução é aceitável ou o volume de dados esperado.
+
+5.2. Não há requisitos de segurança.
+Dados de clientes são sensíveis e não há informação sobre proteção, criptografia ou controle de acesso.
+
+5.3. Não há requisitos de usabilidade.
+Não é especificado se o sistema terá interface gráfica, se precisa ser simples, acessível ou multiplataforma.
+
+5.4. Não há requisitos de disponibilidade.
+Não se sabe se o sistema pode ficar offline ou se precisa operar continuamente.
+
+
+
+6. Erros de escopo (o que o sistema deve ou não deve fazer)
+
+Sem um escopo bem definido, o programador pode entender que precisa desenvolver funcionalidades que não foram solicitadas, como controle de vendas, estoque, relatórios adicionais ou integração com outros sistemas.
+A ausência de limites de escopo prejudica o projeto inteiro.
+
+
+
+7. Erros relacionados a conformidade legal
+
+7.1. Não há referência às exigências da LGPD.
+Qualquer sistema que manipula dados de clientes precisa definir regras de privacidade, retenção, finalidade e tratamento adequado.
+
+7.2. Não está claro se dados sensíveis serão exibidos ou exportados.
+Isso deve seguir regras específicas de proteção.
+
+
+
+8. Problemas de testabilidade
+
+8.1. Não existem critérios objetivos para testar o sistema.
+Não há exemplos de entrada e saída esperada, casos de uso ou cenários de validação.
+
+8.2. Não está definido se o sistema deve detectar erros nos dados.
+Sem isso, é impossível saber se um comportamento observado é correto ou não.
+
+
+
+9. Problemas de interface e integração
+
+9.1. Não está definido como o usuário interage com o sistema.
+A ausência dessa informação impede que a camada de apresentação seja desenvolvida corretamente.
+
+9.2. Não está definido como o sistema acessa os dados.
+Não há informações sobre modelo de banco, tabelas, tipos de dados ou padrões de conexão.
+
+
+
+10. Problemas de manutenção e evolução
+
+Nada foi especificado sobre logs, auditoria, versionamento das listas, backup, rastreamento de alterações ou outros mecanismos que facilitam evolução futura. A falta desses elementos pode gerar dificuldades na manutenção do sistema.
